@@ -1,12 +1,12 @@
 # Tidepool — the $10,000 exit test for Solana's long tail
 
-**Live demo:** `<DEPLOYED_URL>` — see `DEPLOY.md`. The repo also runs locally in one command.
+**Live demo:** `https://tidepool-pearl.vercel.app` — see `DEPLOY.md`. The repo also runs locally in one command.
 
 **One-line pitch:** Tidepool scores long-tail Solana tokens by whether you can actually get out — modelling a $10,000 sell against real DEX depth, then flagging the markets where reported volume outruns the liquidity that could absorb it.
 
-> **The insight:** more than half of long-tail Solana tokens cannot absorb a $10k sell without double-digit slippage, and the tape runs roughly **90× the exit depth** behind it.
+> **The insight:** roughly half of long-tail Solana tokens cannot absorb a $10k sell without double-digit slippage, and the tape runs roughly **90× the exit depth** behind it.
 >
-> Snapshot **2026-12-06 15:49 UTC**, 160 Solana pool records → 37 scored tokens: median $10k impact **10.4%**, **54%** of tokens above 10% impact, **1.0¢** of 10%-impact exit depth per $1 of 24h volume (**~96×**). An earlier, narrower 16-token sample the same day measured **11.8% / 56.2% / 1.2¢**. Values move with the market; the sample size and timestamp are printed on the page.
+> Snapshot **2026-12-06 16:19 UTC** at deploy, 160 Solana pool records → 36 scored tokens: median $10k impact **9.8%**, **47%** of tokens above 10% impact, **1.1¢** of 10%-impact exit depth per $1 of 24h volume (**~88×**). An earlier, narrower 16-token sample the same day measured **11.8% / 56.2% / 1.2¢**. Values move with the market; the sample size and timestamp are printed on the page.
 
 ![Tidepool home: the $10k exit test](docs/screenshots/home.png)
 
@@ -135,7 +135,7 @@ npm run typecheck # clean
 npm run build     # production build, 12 routes
 ```
 
-Live checks used during development (Analyst key, 2026-12-06): `/api/discover` 200 with 37 tokens / 160 pool records; `/api/token/<mint>` 200 with pools, OHLCV, holders, mint state and CoinGecko context; `/api/brief/<mint>?format=png` 200 (1200×640 PNG); `/api/export?format=csv` and `/api/health` 200.
+Live checks used during development (Analyst key, 2026-12-06): `/api/discover` 200 with 36–37 tokens / 160 pool records; `/api/token/<mint>` 200 with pools, OHLCV, holders, mint state and CoinGecko context; `/api/brief/<mint>?format=png` 200 (1200×640 PNG); `/api/export?format=csv` and `/api/health` 200.
 
 ## Attribution
 

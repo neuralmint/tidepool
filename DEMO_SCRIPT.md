@@ -12,12 +12,12 @@
 
 > The repo's `docs/demo-preview.mp4` is a **silent** preview (1:06). The submission video must be narrated and ≤3:00; record the flow below with voice-over.
 
-**On screen:** the hero: “A $10,000 exit costs **10.4%** on the median long-tail Solana token.” (Read the live value on the day; it moves.)
+**On screen:** the hero: “A $10,000 exit costs **~10%** on the median long-tail Solana token.” (Read the live value on the day; it moves.)
 
 **Narration:**
 “Everybody screens crypto by price. Nobody screens by the only number that matters when you want to leave. This is Tidepool. We took 160 live Solana pools, and asked one question: what does it actually cost to sell ten thousand dollars?”
 
-**Action:** none; let the hero and the four stat cards sit. Point at the second card: “54% of these tokens move more than 10% on a $10k sell.”
+**Action:** none; let the hero and the four stat cards sit. Point at the second card: “About half of these tokens move more than 10% on a $10k sell.”
 
 ## 0:20–0:45 — The thesis (scroll to “The mirage board”)
 

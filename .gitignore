@@ -11,3 +11,6 @@ npm-debug.log*
 .DS_Store
 data/store.json
 docs/.video/
+.vercel
+.env*
+.vercel/

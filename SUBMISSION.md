@@ -4,9 +4,9 @@ Deadline **2026-12-15 23:59:59 UTC**. Do not submit before the repo and video li
 
 ## The insight (the headline judges should remember)
 
-> **More than half of long-tail Solana tokens cannot absorb a $10,000 sell without double-digit slippage, and the tape runs roughly 90× the exit depth behind it.**
+> **Roughly half of long-tail Solana tokens cannot absorb a $10,000 sell without double-digit slippage, and the tape runs roughly 90× the exit depth behind it.**
 
-Snapshot **2026-12-06 15:49 UTC** (Coingecko Analyst key, live `/onchain`): 160 Solana pool records → **37 scored tokens**; median $10k sell impact **10.4%**; **54%** of tokens above 10% impact; combined 24h volume **$145.1M** against **$1.51M** of 10%-impact exit depth → **1.0¢ of exit depth per $1 traded (~96×)**. An earlier 16-token validation the same day measured **11.8% / 56.2% / 1.2¢**. Live values drift; the app prints sample size and timestamp on every page.
+Snapshot **2026-12-06 16:19 UTC** at deploy (Coingecko Analyst key, live `/onchain`): 160 Solana pool records → **36 scored tokens**; median $10k sell impact **9.8%**; **47%** of tokens above 10% impact; combined 24h volume **$134.8M** against **$1.52M** of 10%-impact exit depth → **1.1¢ of exit depth per $1 traded (~88×)**. An earlier 16-token validation the same day measured **11.8% / 56.2% / 1.2¢**. Live values drift; the app prints sample size and timestamp on every page.
 
 Illustrative rows from an earlier live sample that day: QRL — $177.5k depth, $16.9M volume, 10.1% $10k slippage; BLEP — $16.1k depth, 55.4% slippage; MEMESTONK — $127.8k depth, 13.5% slippage.
 
@@ -15,7 +15,7 @@ Tidepool is not a generic screener. It makes exitability the product: a $10k exi
 ## Form answers
 
 ### 1. Live app or demo link
-`<DEPLOYED_URL>` — deploy with `DEPLOY.md` (`vercel.json` included; set `COINGECKO_API_KEY` server-side). Fallback if no deploy: the demo video plus repo (§3 + §4).
+`https://tidepool-pearl.vercel.app` — deploy with `DEPLOY.md` (`vercel.json` included; set `COINGECKO_API_KEY` server-side). Fallback if no deploy: the demo video plus repo (§3 + §4).
 
 ### 2. Public GitHub repository
 `https://github.com/neuralmint/tidepool` — public, contains `README.md`, `DEMO_SCRIPT.md`, `.env.example` (placeholders only), screenshots in `docs/screenshots/`, and `docs/demo-preview.mp4`.
