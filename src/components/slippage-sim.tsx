@@ -39,7 +39,7 @@ export function SlippageSimulator({ liquidityUsd, priceUsd }: { liquidityUsd: nu
       <div>
         <div className="gauge" aria-hidden="true">
           <div className="mask" />
-          <div className="needle" style={{ left: `calc(${needle}% - 1.5px)` }} />
+          <div className="needle" style={{ left: `calc(${needle}% - 2.5px)` }} />
         </div>
         <div className="gauge-labels">
           <span>0%</span>
@@ -49,19 +49,24 @@ export function SlippageSimulator({ liquidityUsd, priceUsd }: { liquidityUsd: nu
         </div>
       </div>
 
-      <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12 }}>
-        <div>
-          <div className="tiny dim">ESTIMATED PRICE IMPACT</div>
-          <div className="mono" style={{ fontSize: 26, color: impact === null ? "var(--muted)" : impact >= 25 ? "#fb7185" : impact >= 10 ? "#fbbf24" : "#5eead4" }}>
-            {impact === null ? "no depth" : formatImpact(impact)}
-          </div>
+      <div style={{ borderTop: "2px solid var(--ink)", paddingTop: 9 }}>
+        <div className="tiny dim">ESTIMATED PRICE MOVE</div>
+        <div
+          style={{
+            fontFamily: "var(--display)",
+            fontSize: 54,
+            fontWeight: 900,
+            lineHeight: 0.85,
+            letterSpacing: "-0.01em",
+            color: impact === null ? "var(--muted)" : impact >= 10 ? "var(--red)" : "var(--ink)",
+          }}
+        >
+          {impact === null ? "NO DEPTH" : formatImpact(impact)}
         </div>
-        <div style={{ textAlign: "right" }}>
-          <div className="tiny dim">EXIT SIZE</div>
-          <div className="mono" style={{ fontSize: 15 }}>
-            {fmtUsd(size)}
-          </div>
-        </div>
+      </div>
+      <div style={{ display: "flex", justifyContent: "space-between", gap: 10, borderTop: "1px solid var(--ink)", paddingTop: 7 }}>
+        <span className="tiny dim">EXIT SIZE</span>
+        <span className="mono tiny" style={{ fontWeight: 700 }}>{fmtUsd(size)}</span>
       </div>
       <p className="tiny dim" style={{ margin: 0 }}>
         {positionSize !== null

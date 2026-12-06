@@ -95,7 +95,7 @@ export function WatchlistClient({ initial, mode }: Props) {
     <div>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
         <button type="button" className="btn btn-primary" onClick={scan} disabled={scanning || watchlist.length === 0}>
-          {scanning ? "Scanning…" : "Scan watchlist now"}
+          {scanning ? "Scanning…" : "Scan the watchlist"}
         </button>
         <a className="btn btn-sm" href="/api/export?format=csv">
           Export CSV ↓
@@ -115,7 +115,7 @@ export function WatchlistClient({ initial, mode }: Props) {
         </div>
       ) : null}
 
-      <div className="stat-strip" style={{ marginTop: 18 }}>
+      <div className="stat-strip" style={{ marginTop: 20 }}>
         <div className="stat">
           <div className="k">Watching</div>
           <div className="v">{watchlist.length}</div>
@@ -128,7 +128,7 @@ export function WatchlistClient({ initial, mode }: Props) {
         </div>
         <div className="stat">
           <div className="k">Worst $10k exit</div>
-          <div className="v" style={{ color: worst >= 25 ? "#fb7185" : worst >= 10 ? "#fbbf24" : "#5eead4" }}>
+          <div className="v" style={{ color: worst >= 10 ? "var(--red)" : "var(--ink)" }}>
             {watchlist.length === 0 ? "—" : formatImpact(worst)}
           </div>
           <div className="s">across watched tokens</div>
@@ -140,29 +140,29 @@ export function WatchlistClient({ initial, mode }: Props) {
         </div>
       </div>
 
-      <section className="section" style={{ marginTop: 30 }}>
+      <section className="section" style={{ marginTop: 34 }}>
         <div className="section-head">
           <div>
-            <div className="eyebrow">Watchlist</div>
+            <div className="eyebrow">The ledger</div>
             <h2>Baseline vs now.</h2>
             <p>
-              Alerts compare the live snapshot with the baseline captured when you added the token. Values marked “now” update after a scan;
-              otherwise the stored baseline is shown.
+              Alerts compare the live snapshot with the baseline captured when you added the token. Values marked “now”
+              update after a scan; otherwise the stored baseline is shown.
             </p>
           </div>
         </div>
         <div className="panel panel-tight">
           {watchlist.length === 0 ? (
             <div className="empty">
-              <h3>Nothing on the watchlist yet</h3>
+              <h3>Nothing on the ledger yet</h3>
               <p>Pick a token from the board, or open any exit report and hit Watch.</p>
-              <Link href="/" className="btn btn-primary" style={{ marginTop: 10 }}>
-                Browse the board →
+              <Link href="/" className="btn btn-primary" style={{ marginTop: 12 }}>
+                Browse the ledger →
               </Link>
             </div>
           ) : (
             <>
-              <div className="watch-row tiny dim" style={{ padding: "10px 20px", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" }}>
+              <div className="watch-row tiny dim" style={{ background: "var(--ink)", color: "var(--paper)", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" }}>
                 <span>Token</span>
                 <span>Baseline</span>
                 <span>Now</span>
@@ -179,7 +179,7 @@ export function WatchlistClient({ initial, mode }: Props) {
                     <div style={{ display: "flex", gap: 10, alignItems: "center", minWidth: 0 }}>
                       <TokenAvatar symbol={item.symbol} imageUrl={item.imageUrl} />
                       <div style={{ minWidth: 0 }}>
-                        <Link href={`/token/${item.address}`} style={{ fontWeight: 600 }}>
+                        <Link href={`/token/${item.address}`} style={{ fontWeight: 700 }}>
                           {item.symbol}
                         </Link>
                         <div className="tiny dim" style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
@@ -205,7 +205,7 @@ export function WatchlistClient({ initial, mode }: Props) {
                       )}
                     </div>
                     <div className="mono tiny">{fmtUsd(point?.liquidityUsd ?? item.baseline.liquidityUsd)}</div>
-                    <div className="mono tiny" style={{ color: (exit.slipFor10kPct ?? 0) >= 10 ? "#fbbf24" : "#5eead4" }}>
+                    <div className="mono tiny" style={{ color: (exit.slipFor10kPct ?? 0) >= 10 ? "var(--red)" : "var(--ink)", fontWeight: 700 }}>
                       {formatImpact(exit.slipFor10kPct)}
                     </div>
                     <div>
@@ -229,9 +229,9 @@ export function WatchlistClient({ initial, mode }: Props) {
         </div>
       </section>
 
-      <div className="detail-grid" style={{ marginTop: 34 }}>
+      <div className="detail-grid" style={{ marginTop: 38 }}>
         <section className="panel">
-          <div className="panel-head" style={{ padding: "0 0 12px", borderBottom: "1px solid var(--line)", marginBottom: 4 }}>
+          <div className="panel-head">
             <h3>Alert timeline</h3>
             <span className="hint">{alerts.length} events</span>
           </div>
@@ -247,7 +247,7 @@ export function WatchlistClient({ initial, mode }: Props) {
                 <div>
                   <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
                     <SeverityBadge severity={alert.severity} />
-                    <Link href={`/token/${alert.address}`} style={{ fontWeight: 600, fontSize: 13 }}>
+                    <Link href={`/token/${alert.address}`} style={{ fontWeight: 700, fontSize: 13 }}>
                       {alert.title}
                     </Link>
                   </div>
@@ -261,8 +261,9 @@ export function WatchlistClient({ initial, mode }: Props) {
         </section>
 
         <aside className="panel">
-          <div className="panel-head" style={{ padding: "0 0 12px", borderBottom: "1px solid var(--line)", marginBottom: 12 }}>
+          <div className="panel-head">
             <h3>Alert rules</h3>
+            <span className="hint">operator-set</span>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             <label className="tiny muted">
@@ -289,16 +290,16 @@ export function WatchlistClient({ initial, mode }: Props) {
               {savingRules ? "Saving…" : "Save rules"}
             </button>
             <p className="tiny dim" style={{ margin: 0 }}>
-              A cooldown suppresses repeat alerts of the same kind for a token, so a bleed does not flood the timeline. Reset a baseline
-              after acting on an alert.
+              A cooldown suppresses repeat alerts of the same kind for a token, so a bleed does not flood the timeline.
+              Reset a baseline after acting on an alert.
             </p>
           </div>
         </aside>
       </div>
 
       {watchlist.length > 0 ? (
-        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 22, alignItems: "center" }}>
-          <ScoreRing total={Math.round(watchlist.reduce((sum, item) => sum + item.baseline.score, 0) / watchlist.length)} size={40} />
+        <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 22, alignItems: "center" }}>
+          <ScoreRing total={Math.round(watchlist.reduce((sum, item) => sum + item.baseline.score, 0) / watchlist.length)} size={44} />
           <span className="tiny dim">average exit score captured at baseline</span>
         </div>
       ) : null}

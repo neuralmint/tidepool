@@ -9,12 +9,11 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="shell header-inner">
-        <Link href="/" className="brand" aria-label="Tidepool home">
-          <Logo />
+        <Link href="/" className="brand" aria-label="Tidepool front page">
+          <Logo size={30} />
           <span>
             Tidepool
-            <br />
-            <small>exit intelligence</small>
+            <small>The Exit Ledger</small>
           </span>
         </Link>
         <NavLinks />

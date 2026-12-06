@@ -27,7 +27,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ addr
     return new Response(new Uint8Array(png), {
       headers: {
         "content-type": "image/png",
-        "content-disposition": `inline; filename="tidepool-${detail.symbol.replace(/[^A-Za-z0-9]/g, "")}-exit-report.png"`,
+        "content-disposition": `inline; filename="tidepool-${detail.symbol.replace(/[^A-Za-z0-9]/g, "")}-exit-poster.png"`,
         "cache-control": "no-store",
       },
     });

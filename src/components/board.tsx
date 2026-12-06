@@ -56,7 +56,7 @@ export function Board({ result, watched }: { result: DiscoveryResult; watched: s
 
   return (
     <div>
-      <div className="panel" style={{ marginBottom: 16, padding: 14 }}>
+      <div className="board-bar">
         <div className="filters">
           <div className="seg" role="tablist" aria-label="View">
             <button type="button" data-active={tab === "all"} onClick={() => setTab("all")}>
@@ -78,7 +78,7 @@ export function Board({ result, watched }: { result: DiscoveryResult; watched: s
             placeholder="Search symbol, name or mint"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            style={{ minWidth: 210 }}
+            style={{ minWidth: 220 }}
             aria-label="Search tokens"
           />
           <select className="select" value={minLiquidity} onChange={(event) => setMinLiquidity(Number(event.target.value))} aria-label="Minimum liquidity">
@@ -96,21 +96,25 @@ export function Board({ result, watched }: { result: DiscoveryResult; watched: s
           </select>
           <select className="select" value={sort} onChange={(event) => setSort(event.target.value as Sort)} aria-label="Sort">
             <option value="score">Best exit score</option>
-            <option value="volume">Most volume</option>
+            <option value="volume">Most tape</option>
             <option value="impact">Worst $10k exit</option>
             <option value="liquidity">Most indexed depth</option>
           </select>
         </div>
-        <div className="tiny dim" style={{ marginTop: 10 }}>
-          Showing {tokens.length} of {result.tokens.length} scored tokens from {result.stats.poolsScanned} pools · scored{" "}
-          {new Date(result.dataFetchedAt).toISOString().slice(11, 16)} UTC{result.origin === "cache" ? " · cached" : ""}
+        <div className="board-note">
+          Showing {tokens.length} of {result.tokens.length} scored tokens from {result.stats.poolsScanned} pools ·
+          scored {new Date(result.dataFetchedAt).toISOString().slice(11, 16)} UTC
+          {result.origin === "cache" ? " · cached" : ""}
         </div>
       </div>
 
       {tokens.length === 0 ? (
         <div className="panel empty">
           <h3>No tokens match those filters</h3>
-          <p>Loosen the depth floor or risk ceiling. Discovery only returns tokens above ${result.stats.medianLiquidityUsd.toLocaleString("en-US")} median depth.</p>
+          <p>
+            Loosen the depth floor or risk ceiling. Discovery only returns tokens above $
+            {result.stats.medianLiquidityUsd.toLocaleString("en-US")} median depth.
+          </p>
         </div>
       ) : (
         <div className="card-grid">

@@ -30,7 +30,7 @@ export function DetailActions({ token, watched }: { token: WatchPayload; watched
     <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
       <WatchButton token={token} initialWatched={watched} />
       <a className="btn btn-sm" href={`/card/${token.address}`}>
-        Open exit card →
+        Poster →
       </a>
       <a className="btn btn-sm" href={`/api/brief/${token.address}?format=png`} target="_blank" rel="noreferrer">
         PNG ↓
@@ -42,7 +42,7 @@ export function DetailActions({ token, watched }: { token: WatchPayload; watched
         type="button"
         className="btn btn-sm"
         onClick={async () => {
-          const text = `${token.symbol}: a $10k exit moves this market. Exit report → ${window.location.href}`;
+          const text = `${token.symbol}: a $10k exit moves this market. A quote is not a door. Exit report → ${window.location.href}`;
           try {
             await navigator.clipboard.writeText(text);
             setCopied(true);

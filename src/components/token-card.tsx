@@ -31,7 +31,6 @@ export function TokenCard({
   onToggled?: (address: string, watched: boolean) => void;
 }) {
   const slip = token.exit.slipFor10kPct;
-  const ratioToColor = slip === null ? undefined : slip >= 25 ? "#fb7185" : slip >= 10 ? "#fbbf24" : "#5eead4";
   const flags = token.flags.filter((flag) => flag.severity !== "info").slice(0, 2);
 
   return (
@@ -59,12 +58,12 @@ export function TokenCard({
           <div className="v">{fmtUsd(token.liquidityUsd)}</div>
         </div>
         <div className="metric">
-          <div className="k">24h vol</div>
+          <div className="k">24h tape</div>
           <div className="v">{fmtUsd(token.volume24hUsd)}</div>
         </div>
         <div className="metric">
           <div className="k">$10k exit</div>
-          <div className="v" style={{ color: ratioToColor }}>
+          <div className="v" style={{ color: (slip ?? 0) >= 10 ? "var(--red)" : "var(--ink)" }}>
             {formatImpact(slip)}
           </div>
         </div>
@@ -79,18 +78,18 @@ export function TokenCard({
           </div>
           <div className="tiny dim" style={{ marginTop: 3 }}>
             {token.exit.volumeCoverage === null
-              ? `${fmtUsd(token.volume24hUsd)} 24h volume`
+              ? `${fmtUsd(token.volume24hUsd)} 24h tape`
               : `${(token.exit.volumeCoverage * 100).toFixed(token.exit.volumeCoverage < 0.1 ? 2 : token.exit.volumeCoverage < 1 ? 1 : 0)}¢ depth per $1 traded`}
           </div>
         </div>
         <ScoreRing total={token.score.total} />
       </div>
 
-      <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 7, flexWrap: "wrap", padding: "0 12px" }}>
         <RiskBadge level={token.riskLevel} />
         {flags.map((flag) => (
           <span key={flag.id} className="badge" data-tone={flag.severity === "critical" ? "critical" : "thin"}>
-            {flag.title.length > 26 ? `${flag.title.slice(0, 25)}…` : flag.title}
+            {flag.title.length > 24 ? `${flag.title.slice(0, 23)}…` : flag.title}
           </span>
         ))}
         <span className="tiny dim" style={{ marginLeft: "auto" }}>
@@ -98,9 +97,9 @@ export function TokenCard({
         </span>
       </div>
 
-      <div style={{ display: "flex", gap: 8 }}>
+      <div style={{ display: "flex", gap: 8, padding: "0 12px" }}>
         <Link href={`/token/${token.address}`} className="btn btn-sm" style={{ flex: 1 }}>
-          Exit report →
+          Read the exit report →
         </Link>
         <WatchButton token={watchPayload(token)} initialWatched={watched} onToggled={onToggled} compact />
       </div>

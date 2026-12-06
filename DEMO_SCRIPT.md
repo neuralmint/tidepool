@@ -4,81 +4,79 @@
 **Live URL or local:** `http://localhost:3000` (run `npm run dev`), or the deployed URL.
 **Before recording:** `npm run warm` to populate the cache; open `/api/health` once and confirm `"keyPlan": "pro"` / `dexHost: "pro-api.coingecko.com"` (or that keyless mode is intentional). Close other tabs. Do not show `.env.local`.
 
-> If the public APIs are rate limited during recording, do not fake it: switch to `TIDEPOOL_MODE=mock`, restart, and say on camera that this is the labelled offline fixture mode. The live numbers used below are from the 2026-12-06 snapshot; re-read them from the hero on the day.
+> If the public APIs are rate limited during recording, do not fake it: switch to `TIDEPOOL_MODE=mock`, restart, and say on camera that this is the labelled offline fixture mode. The live numbers below are from the 2026-12-06 snapshot; re-read them from the hero on the day. The app prints its sample size and timestamp.
 
 ---
 
-## 0:00–0:20 — Hook (home, top of page)
+## 0:00–0:25 — The provocation (home, top of page)
 
-> The repo's `docs/demo-preview.mp4` is a **silent** preview (1:06). The submission video must be narrated and ≤3:00; record the flow below with voice-over.
-
-**On screen:** the hero: “A $10,000 exit costs **~10%** on the median long-tail Solana token.” (Read the live value on the day; it moves.)
+**On screen:** the masthead and the giant **UNEXITABLE.** headline. Let it sit; do not scroll immediately.
 
 **Narration:**
-“Everybody screens crypto by price. Nobody screens by the only number that matters when you want to leave. This is Tidepool. We took 160 live Solana pools, and asked one question: what does it actually cost to sell ten thousand dollars?”
+“Everybody screens crypto by price. Nobody screens by the only number that matters when you want to leave. This is Tidepool — the Exit Ledger. We took 160 live Solana pools and asked one question: what does it actually cost to sell ten thousand dollars?”
 
-**Action:** none; let the hero and the four stat cards sit. Point at the second card: “About half of these tokens move more than 10% on a $10k sell.”
+**Action:** point at the hero sentence, then the stat strip: median $10k impact **9.5%**, **46%** of tokens above 10% impact, **1.1¢** of exit depth per dollar traded.
 
-## 0:20–0:45 — The thesis (scroll to “The mirage board”)
+## 0:25–0:55 — Pull the tape (the tape/door exhibit)
 
-**Action:** scroll to **01 · The mirage board**.
-
-**Narration:**
-“Here's the uncomfortable part. The top row did sixteen million dollars of volume in 24 hours on under two hundred thousand dollars of pool depth. One ten-thousand-dollar sell moves it ten percent. The tape is real — the exit is not. Across the whole sample, the volume is running about ninety-five times the depth that could actually absorb it.”
-
-**Action:** hover the first two rows; point at the “Depth / volume” column (0.1¢ per $1).
-
-## 0:45–1:35 — One token, end to end (click QRL or the first row)
-
-**Action:** open the pinned trap token directly if it is not on screen: `/token/38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump` (JIMMY). Read the verdict and number on screen.
+**Action:** scroll one screen to **EXHIBIT A · THE TAPE AND THE DOOR**. Hover the full-width black tape bar. Then click **PULL THE TAPE** and let the black bar slide away.
 
 **Narration:**
-“Every token gets an exit report, not a price chart with extra steps. Verdict first: exit trap. A ten-thousand-dollar sell moves this market by roughly forty percent. Exit score under twenty-five.”
+“Here is the whole argument in one interaction. The black bar is the 24-hour tape: one hundred and forty-six million dollars traded. The red sliver underneath is the depth that could actually leave at a ten percent move: one and a half million. Pull the tape — the volume disappears, and the door is all that was ever there. The tape is ninety-five times the exit.”
 
-**Action:** scroll slowly past the verdict card and the 48-hour chart.
+**Action:** pause on the red **95×** ratio and the line “1.1¢ of exit depth per $1 traded.”
+
+## 0:55–1:40 — One token, end to end (open the evidence board, then a case file)
+
+**Action:** scroll to **02 · THE EVIDENCE**. Hover the top two rows; point at the black **EXIT REDACTED** tags and the **Door / tape** column (the red sliver and the cents-per-dollar label). Click the first token.
 
 **Narration:**
-“The score is explainable: exit depth, how much volume the depth can absorb, holder distribution, pool spread and trade flow — then risk penalties. No black box.”
+“The evidence board ranks the tokens that printed the most tape while a ten-thousand-dollar sell moves them by double digits. The tape is real. The exit is the missing part.”
 
-**Action:** in the right rail, click **$50k** in “Size the exit”.
+**Action:** on the token page, read the verdict and the number on screen. Scroll slowly past the black verdict card and the 48-hour chart.
 
 **Narration:**
-“This is the part I want people to feel. Bump the exit to fifty thousand dollars and the estimated impact goes past seventy percent. That is not a trading cost, that is a different market.”
+“Every token gets a case file, not a price chart with extra steps. Verdict first: exit trap. A ten-thousand-dollar sell moves this market by roughly thirty-five percent. Exit score: twenty-nine out of one hundred.”
 
-**Action:** scroll to **Risk flags** and **Holder concentration**.
+**Action:** in the right rail, click the **$50k** preset in **SIZE THE EXIT**.
+
+**Narration:**
+“This is the part I want people to feel. Bump the exit to fifty thousand dollars and the estimated impact goes past seventy percent. That is not a trading cost — that is a different market.”
+
+**Action:** scroll to **RISK FLAGS** and **HOLDER CONCENTRATION**.
 
 **Narration:**
 “Underneath: top-10 holders, mint authority read directly from the Solana mint account, LP lock state, and the flags that fired. Each one says where it came from.”
 
-## 1:35–2:00 — The share card (click “Open exit card →” or go to `/card/<mint>`)
+## 1:40–2:05 — The poster
 
-**Action:** click **Open exit card →** on the token page. Let the card render.
+**Action:** click **OPEN THE POSTER →** (or go to `/card/<mint>`). Let the 1200×640 poster render on the black stage.
 
 **Narration:**
-“The output is designed to travel. A 1200-by-640 card with the verdict, the ten-k impact, exit depth, holder concentration and a Solscan QR — generated server-side from the exact same numbers, caveat printed on the image. PNG, SVG and JSON.”
+“The output is designed to travel. Not a dashboard card — a protest poster. The verdict, the ten-k impact, exit depth, holder concentration and a Solscan QR, generated server-side from the exact same numbers. The caveat is printed on the image. PNG, SVG and JSON.”
 
-**Action:** click **PNG ↓** once to show the raw file.
+**Action:** click **Download PNG** once to show the raw file, then return.
 
-## 2:00–2:25 — Watchlist and alerts (go to `/watchlist`)
+## 2:05–2:30 — Watchlist and alerts
 
-**Action:** click **Watchlist** in the header. (If empty: from the board, click Watch on two tokens first.)
+**Action:** click **Watchlist** in the header. (If empty: from the ledger, click Watch on two tokens first.)
 
 **Narration:**
 “Watchlisting captures the exit baseline — price, depth, volume, risk — at that moment. A scan compares the live snapshot to the baseline and alerts on liquidity drains, volume spikes, pumps and dumps, with a cooldown so a bleed doesn't flood the feed. And yes — no thresholds crossed in this window. It doesn't cry wolf. Export is CSV or JSON.”
 
-**Action:** click **Scan watchlist now**; let the result line appear. If no threshold is crossed, say so — the engine only fires on real movement.
+**Action:** click **Scan the watchlist**; let the result line appear. If no threshold is crossed, say so.
 
-## 2:25–2:45 — Method and close (`/method`, then back to home)
+## 2:30–2:50 — Method and close (`/method`, then back to home)
 
 **Action:** click **Method**, then scroll one screen.
 
 **Narration:**
 “One model, stated up front: impact equals size over depth-over-two plus size. It's an estimate, not a quote, and the limitations are on the page. CoinGecko supplies the onchain and market data; Solana supplies the mint state and holder reads.”
 
-**Action:** back to home. End on the hero.
+**Action:** back to home. End on **UNEXITABLE.**
 
 **Narration:**
-“Tidepool. The exit is the insight.”
+“Tidepool. A quote is not a door.”
 
 ---
 
@@ -86,20 +84,22 @@
 
 | Time | Screen | Action |
 | --- | --- | --- |
-| 0:00 | `/` | Hold hero + stats |
-| 0:20 | `/#mirage` | Scroll, hover rows |
-| 0:45 | `/token/<first mirage mint>` | Click row, scroll verdict + chart |
-| 1:05 | token right rail | Click `$50k` preset |
-| 1:20 | token lower | Scroll risk flags + holders |
-| 1:35 | `/card/<mint>` | Show card, download PNG |
-| 2:00 | `/watchlist` | Scan, show rules + export |
-| 2:25 | `/method` | Scroll model + limitations |
-| 2:40 | `/` | End card |
+| 0:00 | `/` | Hold hero + stat strip |
+| 0:25 | `/#the-door` | Click **Pull the tape**, hold the 95× ratio |
+| 0:55 | `/#mirage` | Hover evidence rows, point at Door / tape |
+| 1:10 | `/token/<first mirage mint>` | Scroll verdict card + chart |
+| 1:25 | token right rail | Click `$50k` preset |
+| 1:35 | token lower | Scroll risk flags + holders |
+| 1:40 | `/card/<mint>` | Show poster, download PNG |
+| 2:05 | `/watchlist` | Scan, show rules + export |
+| 2:30 | `/method` | Scroll model + limitations |
+| 2:45 | `/` | End on **UNEXITABLE.** |
 
 ## Do / don't
 
-- **Do** read the sample size and timestamp on screen (“n=37 tokens · 160 pool records · data 15:49 UTC”).
-- **Do** say “estimate, not a quote”.
+- **Do** read the sample size and timestamp on screen (“n=37 tokens · 160 pool records · data 16:37 UTC”).
+- **Do** say “estimate, not a quote” and “a quote is not a door.”
 - **Don't** claim partnership or endorsement by CoinGecko.
 - **Don't** show `.env.local`, API keys, or terminal history containing keys.
-- **Don't** present mock fixtures as live data; say “mock mode” if used.
+- **Don't** present mock fixtures as live data; say “mock mode” if used. Mock mode is labelled by a red banner, a red masthead stamp and a red poster provenance line.
+- **Screenshots for the README:** `docs/screenshots/home.png` (hero + tape/door), `mirage-board.png` (evidence), `token-report.png` (case file), `share-card.png` (raw poster).

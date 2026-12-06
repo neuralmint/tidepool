@@ -1,5 +1,5 @@
 /**
- * Capture the screenshots referenced by README.md.
+ * Capture the four screenshots referenced by README.md.
  * Requires a running server (default http://localhost:3100):
  *
  *   npm run start -- --port 3100 &
@@ -23,27 +23,6 @@ async function main() {
   });
   const trap = ranked[0];
 
-  // Seed a realistic watchlist (the same call the UI makes) without resetting
-  // baselines on every capture — that would erase the alert history.
-  const store = await (await fetch(`${BASE}/api/watchlist`)).json();
-  if ((store.watchlist?.length ?? 0) < 3) {
-    for (const token of ranked.slice(0, 3)) {
-      await fetch(`${BASE}/api/watchlist`, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          action: "add",
-          token: {
-            ...token,
-            score: token.score.total,
-            top10Pct: token.holderScan?.top10Pct ?? null,
-            poolAddress: token.topPool?.address ?? null,
-          },
-        }),
-      });
-    }
-  }
-
   const browser = await chromium.launch();
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
   const page = await context.newPage();
@@ -51,9 +30,9 @@ async function main() {
   page.on("pageerror", (error) => errors.push(error.message));
 
   await page.goto(BASE, { waitUntil: "networkidle" });
+  await page.setViewportSize({ width: 1440, height: 1300 });
   await page.waitForTimeout(700);
-
-  await page.screenshot({ path: path.join(OUT, "home.png"), clip: { x: 0, y: 0, width: 1440, height: 1120 } });
+  await page.screenshot({ path: path.join(OUT, "home.png") });
 
   const mirage = page.locator("#mirage .panel-tight");
   await mirage.scrollIntoViewIfNeeded();
@@ -61,21 +40,15 @@ async function main() {
   await mirage.screenshot({ path: path.join(OUT, "mirage-board.png") });
 
   await page.goto(`${BASE}/token/${trap.address}`, { waitUntil: "networkidle" });
+  await page.setViewportSize({ width: 1440, height: 1180 });
   await page.waitForTimeout(600);
-  await page.screenshot({ path: path.join(OUT, "token-report.png"), clip: { x: 0, y: 0, width: 1440, height: 1180 } });
+  await page.screenshot({ path: path.join(OUT, "token-report.png") });
 
-  const simulator = page.locator("section.panel", { hasText: "Size the exit" }).first();
-  await simulator.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(300);
-  await simulator.screenshot({ path: path.join(OUT, "slippage-simulator.png") });
-
-  await page.goto(`${BASE}/card/${trap.address}`, { waitUntil: "networkidle" });
-  await page.waitForTimeout(800);
-  await page.screenshot({ path: path.join(OUT, "share-card.png"), clip: { x: 0, y: 0, width: 1440, height: 1100 } });
-
-  await page.goto(`${BASE}/watchlist`, { waitUntil: "networkidle" });
-  await page.waitForTimeout(500);
-  await page.screenshot({ path: path.join(OUT, "watchlist.png"), clip: { x: 0, y: 0, width: 1440, height: 1100 } });
+  // The poster is the media artifact: save the exact server-rendered PNG,
+  // not a screenshot of the page that contains it.
+  const poster = await fetch(`${BASE}/api/brief/${trap.address}?format=png`);
+  if (!poster.ok) throw new Error(`Poster render failed: HTTP ${poster.status}`);
+  await writeFile(path.join(OUT, "share-card.png"), Buffer.from(await poster.arrayBuffer()));
 
   await browser.close();
   if (errors.length > 0) {

@@ -10,10 +10,10 @@ Tidepool turns CoinGecko's Solana pool data into an **exitability** report: what
                         ┌─────────────────────────────────────────┐
   Browser ─────────────▶│ Next.js 15 App Router (server)          │
   (RSC + small clients) │                                         │
-                        │  /                editorial report      │
-                        │  /token/[mint]    exit report + simulator│
+                        │  /                broadsheet front page  │
+                        │  /token/[mint]    case file + simulator │
                         │  /watchlist       baselines + alerts    │
-                        │  /card/[mint]     share card preview    │
+                        │  /card/[mint]     poster preview        │
                         │  /method          model + limitations   │
                         │                                         │
                         │  route handlers: discover, token,       │
