@@ -98,7 +98,7 @@ async function main() {
   await page.waitForTimeout(5000);
 
   // 5. Risk and holders
-  await page.locator("text=Holder concentration").scrollIntoViewIfNeeded();
+  await page.getByRole("heading", { name: "Holder concentration" }).scrollIntoViewIfNeeded();
   await page.waitForTimeout(500);
   await caption(page, "Concentration and mint authority are part of the exit", "Solana mint state via RPC · holder labels via RugCheck");
   await page.waitForTimeout(6000);
