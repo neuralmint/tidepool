@@ -16,7 +16,7 @@
 
 ![The shareable exit poster](docs/screenshots/share-card.png)
 
-A **73-second captioned walkthrough** is at `docs/demo-preview.mp4` (recorded from the current UI by `npm run demo:record`); it is the public demo link. A narrated 2:45 version can replace it, but the captioned cut is complete on its own. On-screen numbers drift with the market.
+A **73-second captioned walkthrough** is at `docs/demo-preview.mp4` (recorded from the current UI by `npm run demo:record`). Upload it to X or YouTube for the Superteam demo link; the direct MP4 in the repo is a backup. A narrated 2:45 version can replace it, but the captioned cut is complete on its own. On-screen numbers drift with the market.
 
 ---
 

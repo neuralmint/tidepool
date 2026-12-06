@@ -25,7 +25,7 @@ Tidepool makes exitability the product: the $10k exit test, an exit ladder, dept
 `https://github.com/neuralmint/tidepool` — public, contains `README.md`, `DEMO_SCRIPT.md`, `REWORK.md`, `.env.example` (placeholders only), 4 screenshots in `docs/screenshots/`, and `docs/demo-preview.mp4`.
 
 ### 3. Demo video (≤3 minutes, public)
-`https://github.com/neuralmint/tidepool/raw/main/docs/demo-preview.mp4` — 73-second captioned walkthrough of The Exit Ledger, recorded from the current UI. A narrated 2:45 version can replace it before the deadline using `DEMO_SCRIPT.md`; the captioned cut is a complete submission on its own.
+`<YOUTUBE_LOOM_OR_X_URL>` — upload `docs/demo-preview.mp4` (73-second captioned walkthrough) to X or YouTube, then paste the public post/video URL. The listing requires YouTube, Loom or X. Direct-file backup: `https://github.com/neuralmint/tidepool/raw/main/docs/demo-preview.mp4`; use only if the form accepts direct MP4 links.
 
 ### 4. Project name and one-line pitch
 **Tidepool — The Exit Ledger** — *A quote is not a door: the $10,000 exit test for Solana's long tail, printed as a protest broadsheet.*
