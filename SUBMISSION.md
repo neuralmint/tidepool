@@ -4,9 +4,9 @@ Deadline **2026-12-15 23:59:59 UTC**. Do not submit before the repo and video li
 
 ## The insight (the headline judges should remember)
 
-> **A quote is not a door.** Roughly half of long-tail Solana tokens cannot absorb a $10,000 sell without double-digit slippage, and the tape runs roughly 100–110× the exit depth behind it.
+> **A quote is not a door.** Roughly half of long-tail Solana tokens cannot absorb a $10,000 sell without double-digit slippage, and the tape runs roughly 76× the exit depth behind it.
 
-Snapshot **2026-12-06 19:05 UTC** at deploy (Coingecko Analyst key, live `/onchain`): 160 Solana pool records → **37 scored tokens**; median $10k sell impact **9.9%**; **49%** of tokens above 10% impact; combined 24h volume **$151.9M** against **$1.4M** of 10%-impact exit depth → **0.9¢ of exit depth per $1 traded (~108×)**. An earlier 16-token validation the same day measured **11.8% / 56.2% / 1.2¢**. Live values drift; the app prints sample size and timestamp on every page.
+Snapshot **2026-12-06 18:29 UTC** (the demo cut's frozen snapshot; live values drift): 160 Solana pool records → **35 scored tokens**; median $10k sell impact **9.4%**; **46%** of tokens above 10% impact; combined 24h volume **$110.0M** against **$1.4M** of 10%-impact exit depth → **1.3¢ of exit depth per $1 traded (~76×)**. An earlier 16-token validation the same day measured **11.8% / 56.2% / 1.2¢**. The live app prints current values and timestamps.
 
 Illustrative rows from an earlier live sample that day: QRL — $177.5k depth, $16.9M volume, 10.1% $10k slippage; BLEP — $16.1k depth, 55.4% slippage; MEMESTONK — $127.8k depth, 13.5% slippage.
 
@@ -22,10 +22,10 @@ Tidepool makes exitability the product: the $10k exit test, an exit ladder, dept
 `https://tidepool-pearl.vercel.app` — deploy with `DEPLOY.md` (`vercel.json` included; set `COINGECKO_API_KEY` server-side). Fallback if no deploy: the demo video plus repo (§3 + §4).
 
 ### 2. Public GitHub repository
-`https://github.com/neuralmint/tidepool` — public, contains `README.md`, `DEMO_SCRIPT.md`, `REWORK.md`, `.env.example` (placeholders only), 4 screenshots in `docs/screenshots/`, and `docs/demo-preview.mp4`.
+`https://github.com/neuralmint/tidepool` — public, contains `README.md`, `DEMO_SCRIPT.md`, `REWORK.md`, `.env.example` (placeholders only), 4 product screenshots in `docs/screenshots/`, the 67-second cut `docs/demo-final.mp4`, its contact sheet, and the earlier `docs/demo-preview.mp4`.
 
 ### 3. Demo video (≤3 minutes, public)
-`<YOUTUBE_LOOM_OR_X_URL>` — upload `docs/demo-preview.mp4` (73-second captioned walkthrough) to X or YouTube, then paste the public post/video URL. The listing requires YouTube, Loom or X. Direct-file backup: `https://github.com/neuralmint/tidepool/raw/main/docs/demo-preview.mp4`; use only if the form accepts direct MP4 links.
+`<YOUTUBE_LOOM_OR_X_URL>` — upload `docs/demo-final.mp4` (67-second cinematic cut, 1920×1080, synthesized voice-over and score) to X or YouTube, then paste the public post/video URL. The listing requires YouTube, Loom or X. Direct-file backup: `https://github.com/neuralmint/tidepool/raw/main/docs/demo-final.mp4`; use only if the form accepts direct MP4 links. The earlier 73-second silent captioned preview remains at `docs/demo-preview.mp4`.
 
 ### 4. Project name and one-line pitch
 **Tidepool — The Exit Ledger** — *A quote is not a door: the $10,000 exit test for Solana's long tail, printed as a protest broadsheet.*
@@ -67,8 +67,11 @@ Genuine notes from the build: the Analyst plan's `/onchain` data is excellent an
 | Asset | Path |
 | --- | --- |
 | Screenshots | `docs/screenshots/` — 4: `home.png`, `mirage-board.png`, `token-report.png`, `share-card.png` |
-| Silent captioned walkthrough | `docs/demo-preview.mp4` |
-| Narration script | `DEMO_SCRIPT.md` |
+| Final demo cut | `docs/demo-final.mp4` — 67 s, 1920×1080, 30 fps, H.264/AAC |
+| Demo contact sheet | `docs/demo-final-contact-sheet.jpg` |
+| Poster frame | `docs/demo-final-poster.jpg` — full 1200×640 artifact with caveat and QR |
+| Earlier silent preview | `docs/demo-preview.mp4` — 73 s captioned walkthrough |
+| Narration / shot list | `DEMO_SCRIPT.md` |
 | Rework rationale | `REWORK.md` |
 | Deploy guide | `DEPLOY.md` |
 | Method & limitations | in-app `/method`, plus `README.md` and `docs/architecture.md` |

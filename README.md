@@ -4,9 +4,9 @@
 
 **One-line pitch:** a broadsheet on Solana exit liquidity — Tidepool prices a $10,000 sell against real DEX depth and prints the tokens where the tape has no door.
 
-> **A quote is not a door.** Across the current sample, roughly half of long-tail Solana tokens cannot absorb a $10,000 sell without double-digit slippage — and the aggregate 24h tape runs about **108× the exit depth** behind it.
+> **A quote is not a door.** Across the current sample, nearly half of long-tail Solana tokens cannot absorb a $10,000 sell without double-digit slippage — and the aggregate 24h tape runs about **76× the exit depth** behind it.
 >
-> Snapshot **2026-12-06 19:05 UTC**, live Coingecko Analyst key: 160 Solana pool records → **37 scored tokens**; median $10k impact **9.9%**; **49%** of tokens above 10% impact; combined 24h volume **$151.9M** against **$1.4M** of 10%-impact exit depth → **0.9¢ of exit depth per $1 traded (~108×)**. An earlier 16-token validation the same day measured **11.8% / 56.2% / 1.2¢**. Values move with the market; sample size and timestamp are printed on every page.
+> Snapshot **2026-12-06 18:29 UTC**, live Coingecko Analyst key: 160 Solana pool records → **35 scored tokens**; median $10k impact **9.4%**; **46%** of tokens above 10% impact; combined 24h volume **$110.0M** against **$1.4M** of 10%-impact exit depth → **1.3¢ of exit depth per $1 traded (~76×)**. An earlier 16-token validation the same day measured **11.8% / 56.2% / 1.2¢**. Values move with the market; sample size and timestamp are printed on every page.
 
 ![Tidepool — The Exit Ledger front page](docs/screenshots/home.png)
 
@@ -16,7 +16,7 @@
 
 ![The shareable exit poster](docs/screenshots/share-card.png)
 
-A **73-second captioned walkthrough** is at `docs/demo-preview.mp4` (recorded from the current UI by `npm run demo:record`). Upload it to X or YouTube for the Superteam demo link; the direct MP4 in the repo is a backup. A narrated 2:45 version can replace it, but the captioned cut is complete on its own. On-screen numbers drift with the market.
+The **67-second cut** is at `docs/demo-final.mp4` — 1920×1080, 30 fps, with a synthesized voice-over and score, cut from real product interactions. A 14-frame review sheet is at `docs/demo-final-contact-sheet.jpg`; the full poster frame is at `docs/demo-final-poster.jpg`. The earlier **73-second silent captioned preview** remains at `docs/demo-preview.mp4`. Upload the final cut to X or YouTube for the Superteam demo link; the direct MP4 in the repo is a backup. The cut's frozen snapshot and full shot list are in `DEMO_SCRIPT.md`; on-screen numbers drift with the market.
 
 ---
 
@@ -28,7 +28,7 @@ Most long-tail dashboards rank price, volume or momentum. Those are quotes, not 
 
 The rework turns that question into a printed object: a black-ink, red-warning broadsheet with giant display type, hard rules, raw tables, verdict stamps, and black **EXIT REDACTED** tags on every thin/trap row. The home page is a scroll-driven argument — **UNEXITABLE** first, then evidence, then method and receipts. The aggression is in the design; the numbers stay sourced and timestamped.
 
-**The argument you can operate:** on the front page, a full-width black “tape” bar sits above a red “door” sliver. Click **Pull the tape** and the volume slides away, leaving only the depth that can actually exit at a 10% move. Across the current sample that is about 108× smaller. It is one interaction, built entirely from the same aggregate fields as the tables.
+**The argument you can operate:** on the front page, a full-width black “tape” bar sits above a red “door” sliver. Click **Pull the tape** and the volume slides away, leaving only the depth that can actually exit at a 10% move. In the snapshot used for the demo, that is about 76× smaller. It is one interaction, built entirely from the same aggregate fields as the tables.
 
 Every page carries the same grammar: $10k impact, exit ladder at 1/5/10%, depth-per-dollar-of-volume, holder concentration, mint authority, and an exit poster that states the verdict in one sentence. The full ledger exists as evidence, not as the pitch.
 
@@ -50,7 +50,12 @@ Without a key, Tidepool uses the keyless public DEX data (GeckoTerminal) and Coi
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run warm` | Pre-fetch discovery + top token reports into the disk cache |
 | `npm run screenshots` | Re-capture the four `docs/screenshots/*.png` with Playwright (server must be running) |
-| `npm run demo:record` | Record the captioned walkthrough to `docs/demo-preview.mp4` (Playwright + ffmpeg) |
+| `npm run demo:record` | Record the earlier captioned preview to `docs/demo-preview.mp4` (Playwright + ffmpeg) |
+| `npm run demo:cinematic` | Record the 1920×1080 clip set for the final cut into `docs/.video/raw` |
+| `npm run demo:cards` | Render the kinetic title/chapter/end cards and transparent captions |
+| `npm run demo:voice` | Synthesize the voice-over locally (Piper, espeak-ng fallback) |
+| `npm run demo:audio` | Build the synthesized bed/SFX and the final mix |
+| `npm run demo:edit` | Assemble `docs/demo-final.mp4` with ffmpeg |
 
 ### Configuration (`.env.local`, never committed)
 

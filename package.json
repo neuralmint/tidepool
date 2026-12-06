@@ -12,6 +12,11 @@
     "typecheck": "tsc --noEmit",
     "warm": "tsx scripts/warm.ts",
     "demo:record": "tsx scripts/record-demo.ts",
+    "demo:cinematic": "tsx scripts/record-demo-luna.ts",
+    "demo:cards": "tsx scripts/render-demo-cards.ts",
+    "demo:voice": "tsx scripts/voiceover.ts",
+    "demo:audio": "tsx scripts/build-demo-audio.ts",
+    "demo:edit": "bash scripts/edit-demo.sh",
     "screenshots": "tsx scripts/screenshots.ts"
   },
   "dependencies": {
