@@ -18,7 +18,7 @@ Tidepool is not a generic screener. It makes exitability the product: a $10k exi
 `<DEPLOYED_URL>` — deploy with `DEPLOY.md` (`vercel.json` included; set `COINGECKO_API_KEY` server-side). Fallback if no deploy: the demo video plus repo (§3 + §4).
 
 ### 2. Public GitHub repository
-`<GITHUB_REPO_URL>` — public, contains `README.md`, `DEMO_SCRIPT.md`, `.env.example` (placeholders only), screenshots in `docs/screenshots/`, and `docs/demo-preview.mp4`.
+`https://github.com/neuralmint/tidepool` — public, contains `README.md`, `DEMO_SCRIPT.md`, `.env.example` (placeholders only), screenshots in `docs/screenshots/`, and `docs/demo-preview.mp4`.
 
 ### 3. Demo video (≤3 minutes, public)
 `<YOUTUBE_LOOM_OR_X_URL>` — follow `DEMO_SCRIPT.md` (2:45 target). The repo includes a silent captioned preview at `docs/demo-preview.mp4` (1:05); it is not the submission. Record the narrated version from `DEMO_SCRIPT.md`.
@@ -42,7 +42,7 @@ CoinGecko is the data backbone and the source of the insight:
 - No wallet connection, custody or trading: the Solana use is on-chain data and risk, not payments.
 
 ### 7. Team members' X handles
-`@<HANDLE>` — replace with the human entrant's handle (the form requires it; the builder must provide it).
+`@nmint727` — human entrant handle.
 
 ### 8. Optional: feedback on building with CoinGecko API
 Genuine notes from the build: the Analyst plan's `/onchain` data is excellent and the response shapes match GeckoTerminal, which made a clean keyed/keyless provider possible. Two friction points: (a) the public/keyless tiers are tight enough that a dashboard must ship caching and stale labelling on day one; (b) the docs could state per-plan `/onchain` rate limits more explicitly — we discovered the practical ceiling by probing. A first-class “pool depth / exitability” field would save everyone re-deriving constant-product depth from reserves.
